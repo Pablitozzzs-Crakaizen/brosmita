@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregunta Seria</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 30px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #btn-si {
+            background-color: #2ec4b6;
+            color: white;
+        }
+
+        #btn-no {
+            background-color: #ff4d6d;
+            color: white;
+            position: absolute;
+        }
+
+        #mensaje-final {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="pregunta">¿Me amas mushito? 🥺</h1>
+        
+        <div class="btn-container">
+            <button id="btn-si" onclick="aceptar()">CHI</button>
+            <button id="btn-no" onmouseover="moverBoton()">NO</button>
+        </div>
+
+        <div id="mensaje-final">
+            ¡SABÍA QUE DIRÍAS QUE SÍ! 💗😅👑
+        </div>
+    </div>
+
+    <script>
+        function moverBoton() {
+            const btnNo = document.getElementById('btn-no');
+            
+            // Calculamos posiciones aleatorias dentro de la pantalla
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+            btnNo.style.position = 'fixed';
+        }
+
+        function aceptar() {
+            document.getElementById('pregunta').style.display = 'none';
+            document.querySelector('.btn-container').style.display = 'none';
+            document.getElementById('mensaje-final').style.display = 'block';
+            
+            // Efecto de confeti básico (opcional)
+            document.body.style.backgroundColor = '#ffccd5';
+        }
+    </script>
+</body>
+</html>
